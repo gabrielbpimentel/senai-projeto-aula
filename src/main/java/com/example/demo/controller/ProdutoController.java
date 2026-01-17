@@ -23,11 +23,18 @@ public class ProdutoController {
         return produtoService.listarTodos();
     }
 
+    /*
     @GetMapping("/{id}")
     public ResponseEntity<Produto> buscarProdutoPorId(@PathVariable Integer id) {
         return produtoService.buscarPorId(id)
                 .map(produto -> ResponseEntity.ok(produto))
                 .orElse(ResponseEntity.notFound().build());
+    }
+    */
+
+    @GetMapping("/{id}")
+    public Produto buscarProdutoPorId(@PathVariable Integer id) {
+        return produtoService.buscarPorIdOuFalhar(id);
     }
 
     @PostMapping
@@ -45,7 +52,8 @@ public class ProdutoController {
             return ResponseEntity.notFound().build(); // 404 Not Found
         }
     }
-/*
+
+    /*
     @PutMapping("/{id}")
     public ResponseEntity<Produto> atualizarProduto(@PathVariable Integer id, @RequestBody Produto produtoDetalhes) {
         return produtoService.buscarPorId(id)
@@ -59,10 +67,7 @@ public class ProdutoController {
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
- */
-
-
-
+    */
 
     @PutMapping("/{id}")
     public Produto atualizarProdutoNovo(@PathVariable Integer id, @RequestBody Produto produtoDetalhes) {

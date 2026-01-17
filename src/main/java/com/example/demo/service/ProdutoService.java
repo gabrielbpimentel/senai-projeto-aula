@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.exception.ProdutoNaoEncontradoException;
 import com.example.demo.model.Produto;
 import com.example.demo.repository.ProdutoRepository;
 import com.example.demo.exception.ResourceNotFoundException;
@@ -23,17 +24,19 @@ public class ProdutoService {
     }
 
     public Optional<Produto> buscarPorId(Integer id){
-
         return produtoRepository.findById(id);//.orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com o ID: " + id));
+    }
+
+    public Produto buscarPorIdOuFalhar(Integer id) {
+        if (id <= 0) {
+            throw new ProdutoNaoEncontradoException("Produto com ID inválido: " + id + " (ID deve ser maior que zero)");
+        }
+        return produtoRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com o ID: " + id));
     }
 
     public Produto salvar(Produto produto){
         return produtoRepository.save(produto);
-    }
-
-    public Produto buscarPorIdOuFalhar(Integer id) {
-        return produtoRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com o ID: " + id));
     }
 
     public void deletar(Integer id) {
